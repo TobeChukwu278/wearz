@@ -1,0 +1,9 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Build and test artifacts
+/bin/
+/coverage.out
+*.test
