@@ -1,0 +1,115 @@
+package views
+
+templ SiteHeader(active string) {
+	<header class="border-b border-line/80">
+		<div class="wrap flex h-20 items-center justify-between gap-6">
+			<a href="/" class="wordmark" aria-label="WEARZ home">WEARZ</a>
+			<nav aria-label="Primary">
+				<ul class="flex items-center gap-6 sm:gap-8">
+					<li>
+						<a href="/women" { navAttrs(active, "women")... }>Women</a>
+					</li>
+					<li>
+						<a href="/men" { navAttrs(active, "men")... }>Men</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+}
+
+templ SiteFooter() {
+	<footer class="border-t border-line/80">
+		<div class="wrap grid gap-10 py-12 sm:py-14 lg:grid-cols-12 lg:gap-8">
+			<div class="lg:col-span-5">
+				<a href="/" class="wordmark" aria-label="WEARZ home">WEARZ</a>
+				<p class="mt-4 max-w-[19rem] font-display text-2xl leading-snug">Everyday pieces. Distinctive presence.</p>
+			</div>
+			<div class="lg:col-span-3 lg:col-start-7">
+				<p class="text-sm font-medium text-muted">Collections</p>
+				<nav aria-label="Footer" class="mt-1">
+					<ul>
+						<li>
+							<a href="/women" class="footer-link">Women</a>
+						</li>
+						<li>
+							<a href="/men" class="footer-link">Men</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			<div class="flex flex-col justify-between gap-4 lg:col-span-3 lg:col-start-10 lg:items-end lg:text-right">
+				<p class="text-sm leading-relaxed text-muted">Contemporary Nigerian casualwear.</p>
+				<p class="text-xs text-muted">© 2026 WEARZ</p>
+			</div>
+		</div>
+	</footer>
+}
+
+templ CollectionCard(index string, name string, note string, href string, dark bool) {
+	<a href={ href } class={ collectionCardClass(dark) }>
+		<div class="flex items-start justify-between gap-6">
+			<span class={ cardMetaClass(dark) }>{ index }</span>
+			<svg class={ cardArrowClass(dark) } viewBox="0 0 20 20" fill="none" aria-hidden="true">
+				<path d="M5 15 15 5M7 5h8v8" stroke="currentColor" stroke-width="1.25"></path>
+			</svg>
+		</div>
+		<div>
+			<h3 class="font-display text-[clamp(3rem,5vw,4.5rem)] font-light leading-none tracking-[-0.03em]">{ name }</h3>
+			<p class={ cardNoteClass(dark) }>{ note }</p>
+			<span class={ cardCTAClass(dark) }>View collection</span>
+		</div>
+	</a>
+}
+
+func collectionCardClass(dark bool) string {
+	if dark {
+		return "collection-card collection-card--dark border-charcoal bg-charcoal text-ivory"
+	}
+	return "collection-card border-line bg-sand text-charcoal"
+}
+
+func cardMetaClass(dark bool) string {
+	if dark {
+		return "text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ivory/55"
+	}
+	return "text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-taupe-deep"
+}
+
+func cardArrowClass(dark bool) string {
+	if dark {
+		return "card-arrow h-5 w-5 text-ivory/80"
+	}
+	return "card-arrow h-5 w-5 text-charcoal/60"
+}
+
+func cardNoteClass(dark bool) string {
+	if dark {
+		return "mt-4 max-w-[22rem] text-sm leading-relaxed text-ivory/70"
+	}
+	return "mt-4 max-w-[22rem] text-sm leading-relaxed text-charcoal/75"
+}
+
+func cardCTAClass(dark bool) string {
+	if dark {
+		return "card-cta mt-8 text-ivory"
+	}
+	return "card-cta mt-8 text-charcoal"
+}
+
+templ EditorialPlate(label string, title string, note string) {
+	<div class="hero-plate weave hero-enter hero-enter-3 aspect-[5/6] w-full lg:aspect-[4/5]" aria-hidden="true">
+		<div class="absolute inset-4 border border-charcoal/25 sm:inset-6"></div>
+		<div class="absolute inset-0 flex flex-col justify-between p-8 sm:p-10">
+			<div class="flex items-start justify-between gap-4 text-charcoal">
+				<span class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">WEARZ</span>
+				<span class="text-[0.66rem] font-medium uppercase tracking-[0.2em]">{ label }</span>
+			</div>
+			<div>
+				<p class="font-display text-4xl leading-[1.05] tracking-[-0.02em] text-charcoal sm:text-5xl">{ title }</p>
+				<div class="mt-6 h-px w-16 bg-charcoal/30"></div>
+				<p class="mt-4 max-w-[15rem] text-[0.72rem] leading-relaxed text-charcoal">{ note }</p>
+			</div>
+		</div>
+	</div>
+}

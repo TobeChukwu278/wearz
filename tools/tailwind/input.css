@@ -1,0 +1,298 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+  }
+
+  ::selection {
+    @apply bg-taupe text-ivory;
+  }
+
+  :focus-visible {
+    outline: 2px solid #24211c;
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-6 sm:px-8 lg:px-12;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] inline-flex min-h-11 -translate-y-24 items-center bg-charcoal px-5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ivory no-underline;
+    transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .wordmark {
+    @apply inline-flex min-h-11 items-center font-sans text-[0.82rem] font-semibold uppercase tracking-[0.3em] text-charcoal no-underline;
+  }
+
+  .nav-link {
+    @apply relative inline-flex min-h-11 items-center text-[0.86rem] font-medium tracking-[0.02em] text-charcoal/75 no-underline;
+    transition: color 180ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply text-charcoal;
+  }
+
+  .nav-link[aria-current="page"]::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-3 border border-charcoal bg-charcoal px-7 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ivory no-underline;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .hero-plate {
+    @apply relative overflow-hidden bg-taupe;
+  }
+
+  .weave {
+    background-color: #a79783;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.055) 0,
+        rgba(255, 255, 255, 0.055) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(36, 33, 28, 0.045) 0,
+        rgba(36, 33, 28, 0.045) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  .hero-enter {
+    opacity: 1;
+  }
+
+  .collection-card {
+    @apply relative flex min-h-[24rem] flex-col justify-between overflow-hidden border p-8 no-underline sm:p-10;
+    transition:
+      transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .collection-card:active {
+    transform: scale(0.995);
+  }
+
+  .collection-card--dark:focus-visible {
+    outline-color: #f7f2e9;
+  }
+
+  .card-arrow {
+    transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-cta {
+    @apply relative inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .card-cta::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.45rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .collection-card:focus-visible .card-cta::after {
+    transform: scaleX(1);
+  }
+
+  .text-link {
+    @apply relative inline-flex min-h-11 items-center gap-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-charcoal no-underline;
+  }
+
+  .text-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .text-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .footer-link {
+    @apply inline-flex min-h-11 items-center text-sm text-muted no-underline;
+    transition: color 180ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    @apply text-charcoal;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn-primary:hover {
+    @apply border-ink bg-ink;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .collection-card:hover .card-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .collection-card:hover .card-cta::after {
+    transform: scaleX(1);
+  }
+
+  .text-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .footer-link:hover {
+    @apply text-charcoal;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-in 750ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  .hero-enter-1 {
+    animation-delay: 60ms;
+  }
+
+  .hero-enter-2 {
+    animation-delay: 140ms;
+  }
+
+  .hero-enter-3 {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .skip-link,
+  .btn-primary,
+  .collection-card,
+  .card-arrow,
+  .card-cta::after,
+  .nav-link,
+  .nav-link::after,
+  .text-link::after {
+    transition: none;
+  }
+
+  .collection-card:hover,
+  .collection-card:active {
+    transform: none;
+  }
+
+  .collection-card:hover .card-arrow {
+    transform: none;
+  }
+}

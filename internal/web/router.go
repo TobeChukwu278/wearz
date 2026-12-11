@@ -31,6 +31,12 @@ func NewRouter(logger *slog.Logger, db Pinger) http.Handler {
 	r.Get("/health", h.health)
 	r.Get("/ready", h.ready)
 
+	r.Get("/", h.home)
+	r.Get("/women", h.women)
+	r.Get("/men", h.men)
+
+	r.Handle("/assets/*", newAssetServer())
+
 	return r
 }
 

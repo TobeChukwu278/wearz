@@ -7,3 +7,6 @@
 /bin/
 /coverage.out
 *.test
+
+# Frontend build tooling dependencies (the compiled CSS is committed)
+node_modules/

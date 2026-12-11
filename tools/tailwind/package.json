@@ -1,0 +1,13 @@
+{
+  "name": "wearz-tailwind",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Build tooling for WEARZ's compiled Tailwind stylesheet.",
+  "scripts": {
+    "build": "tailwindcss --config tailwind.config.js --input input.css --output ../../internal/web/static/app.css --minify",
+    "watch": "tailwindcss --config tailwind.config.js --input input.css --output ../../internal/web/static/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

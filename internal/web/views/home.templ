@@ -1,0 +1,59 @@
+package views
+
+templ HomePage() {
+	@Layout("WEARZ — Everyday pieces. Distinctive presence.", "WEARZ is a Nigerian casualwear storefront for men and women: affordable fashion with a premium presentation.") {
+		@SiteHeader("")
+		<main id="main" tabindex="-1">
+			<section class="wrap flex flex-col justify-center py-12 sm:py-16 lg:min-h-[calc(100svh-5rem)] lg:py-20">
+				<div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+					<div class="lg:col-span-7">
+						<p class="hero-enter hero-enter-1 text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-taupe-deep">Contemporary casualwear</p>
+						<h1 class="hero-enter hero-enter-2 mt-6 font-display text-[clamp(2.75rem,6.2vw,5.8rem)] font-light leading-[0.95] tracking-[-0.035em] text-charcoal">
+							Everyday pieces.<br/>Distinctive presence.
+						</h1>
+						<p class="hero-enter hero-enter-3 mt-8 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg">
+							Affordable fashion for men and women, presented with the care of a considered wardrobe.
+						</p>
+						<div class="hero-enter hero-enter-3 mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+							<a class="btn-primary" href="#collections">
+								Explore the collections
+								<svg class="h-3.5 w-3.5" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+									<path d="M7 1v12M2.5 8.5 7 13l4.5-4.5" stroke="currentColor" stroke-width="1.25"></path>
+								</svg>
+							</a>
+						</div>
+					</div>
+					<div class="mx-auto w-full max-w-[34rem] lg:col-span-5 lg:max-w-none">
+						@EditorialPlate("The house", "A study in everyday dress.", "Casualwear for men and women.")
+					</div>
+				</div>
+			</section>
+
+			<section class="bg-charcoal text-ivory">
+				<div class="wrap grid gap-10 py-24 sm:py-28 lg:grid-cols-12 lg:gap-8 lg:py-36">
+					<p class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-taupe lg:col-span-3">The WEARZ approach</p>
+					<div class="lg:col-span-9 lg:col-start-4">
+						<p class="max-w-[40rem] text-balance font-display text-[clamp(2rem,4.4vw,3.75rem)] font-light leading-[1.08] tracking-[-0.02em]">
+							The everyday deserves the same care as the occasion.
+						</p>
+						<p class="mt-8 max-w-[32rem] text-base leading-relaxed text-ivory/70">
+							WEARZ brings an editorial eye to affordable casualwear for men and women.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="collections" class="wrap scroll-mt-8 py-24 sm:py-28 lg:py-36">
+				<div class="flex flex-col gap-6 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
+					<h2 class="font-display text-[clamp(2.6rem,5vw,4.5rem)] font-light leading-none tracking-[-0.03em]">Collections</h2>
+					<p class="max-w-[22rem] text-sm leading-relaxed text-muted sm:text-right">Two collections, presented with the same editorial eye.</p>
+				</div>
+				<div class="mt-8 grid gap-6 lg:grid-cols-2">
+					@CollectionCard("01", "Women", "Soft structure, quiet colour, everyday ease.", "/women", false)
+					@CollectionCard("02", "Men", "Relaxed lines, grounded tones, everyday ease.", "/men", true)
+				</div>
+			</section>
+		</main>
+		@SiteFooter()
+	}
+}
